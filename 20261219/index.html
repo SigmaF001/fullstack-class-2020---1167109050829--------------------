@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nutchapol Shop</title>
+    <link rel="stylesheet" href="assets/bootstrap.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="assets/lucide.js"></script>
+    <script defer src="shop.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="" class="brand">
+          <svg viewBox="0 0 44 36" width="41" aria-hidden="true">
+            <path fill="#a77aff" d="M0 2h11l11 19L33 2h11L25 35h-6Z" />
+            <path fill="#8350ff" d="M16 2h11l-5.5 10Z" />
+          </svg>
+          Nutchapol Shop
+        </a>
+        <label class="search">
+          <i data-lucide="search"></i>
+          <input id="search" type="search" placeholder="ค้นหาสินค้า..." aria-label="ค้นหาสินค้า" />
+        </label>
+        <button id="favorites" aria-label="รายการโปรด" title="รายการโปรด" aria-pressed="false">
+          <i data-lucide="heart"></i>
+        </button>
+        <button id="newItem" class="outline">
+          <i data-lucide="plus"></i>
+          เพิ่มสินค้า
+        </button>
+        <button id="cartButton" class="primary">
+          <i data-lucide="shopping-cart"></i>
+          ตะกร้า <b id="count">0</b>
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="heading">
+        <h1 id="title">สินค้าทั้งหมด</h1>
+        <span id="results" aria-live="polite"></span>
+      </div>
+      <div class="toolbar">
+        <div id="filters" role="group" aria-label="ประเภทสินค้า"></div>
+        <label class="sort">
+          <i data-lucide="arrow-up-down"></i>
+          <select id="sort" aria-label="เรียงสินค้า">
+            <option value="">แนะนำ</option>
+            <option value="1">ราคาต่ำไปสูง</option>
+            <option value="-1">ราคาสูงไปต่ำ</option>
+          </select>
+          <i data-lucide="chevron-down"></i>
+        </label>
+      </div>
+      <section
+        id="products"
+        class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4"
+        aria-label="รายการสินค้า"
+      ></section>
+    </main>
+
+    <dialog id="editor">
+      <form id="form">
+        <div class="d-flex justify-content-between align-items-center">
+          <h2>เพิ่มสินค้า</h2>
+          <button type="button" class="closeDialog" aria-label="ปิด">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <label>
+          ชื่อสินค้า
+          <input id="name" required maxlength="70" pattern=".*\S.*" class="form-control" />
+        </label>
+        <label>
+          ประเภทสินค้า
+          <select id="category" class="form-select"></select>
+        </label>
+        <label>
+          ราคา (บาท)
+          <input
+            id="price"
+            class="form-control"
+            type="number"
+            min=".01"
+            max="99999999"
+            step=".01"
+            placeholder="0.00"
+            required
+          />
+        </label>
+        <label>
+          รูปสินค้า
+          <input id="photo" type="file" accept="image/png,image/jpeg,image/webp" class="form-control" />
+        </label>
+        <div id="error" role="alert"></div>
+        <button class="primary w-100 mt-4">บันทึกสินค้า</button>
+      </form>
+    </dialog>
+
+    <dialog id="cart">
+      <div class="d-flex justify-content-between align-items-center">
+        <h2>ตะกร้าสินค้า</h2>
+        <button class="closeDialog" aria-label="ปิด">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="items"></div>
+      <div class="total">ราคารวม <strong id="total"></strong></div>
+      <button class="primary w-100 mt-4 closeDialog">เลือกสินค้าต่อ</button>
+    </dialog>
+
+    <div role="status" id="notice"></div>
+  </body>
+</html>
